@@ -1,0 +1,6 @@
+# Solo entra a la imagen lo que se usa
+*
+!nginx.conf
+!public/index.html
+!public/app.js
+!public/styles.css

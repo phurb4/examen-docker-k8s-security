@@ -1,0 +1,14 @@
+# Front End: imagen oficial de Nginx configurada para correr sin root.
+# Version y digest verificados en la PC. La base queda sujeta al escaneo de la tarea 5.
+FROM nginx:1.31.10-alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
+
+COPY --chmod=0444 nginx.conf /etc/nginx/nginx.conf
+# Se copian los archivos de a uno para no cambiar los permisos de la carpeta
+COPY --chmod=0444 public/index.html /usr/share/nginx/html/index.html
+COPY --chmod=0444 public/app.js /usr/share/nginx/html/app.js
+COPY --chmod=0444 public/styles.css /usr/share/nginx/html/styles.css
+
+# Usuario nginx de la imagen, por numero (nunca root)
+USER 101:101
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

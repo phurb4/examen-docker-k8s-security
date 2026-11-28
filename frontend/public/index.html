@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de vulnerabilidades</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:,">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Registro de vulnerabilidades</h1>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+    <section>
+      <h2>Cargar un hallazgo</h2>
+      <form id="alta">
+        <label>Título <input name="title" maxlength="120" required></label>
+        <label>Componente afectado <input name="component" maxlength="80" required></label>
+        <label>Gravedad
+          <select name="severity" required>
+            <option value="critica">Crítica</option>
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </label>
+        <label>Descripción <textarea name="description" maxlength="500" rows="3" required></textarea></label>
+        <button type="submit">Cargar</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Hallazgos</h2>
+      <form id="filtros">
+        <label>Gravedad
+          <select name="severity">
+            <option value="">Todas</option>
+            <option value="critica">Crítica</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </label>
+        <label>Estado
+          <select name="status">
+            <option value="">Todos</option>
+            <option value="abierto">Abierto</option>
+            <option value="resuelto">Resuelto</option>
+          </select>
+        </label>
+      </form>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+</body>
+</html>
