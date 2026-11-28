@@ -1,0 +1,32 @@
+# API del registro de vulnerabilidades, construida en etapas.
+# Version y digest verificados en la PC. La base queda sujeta al escaneo de
+# vulnerabilidades de la tarea 5.
+
+# 1) Dependencias exactas, segun package-lock.json
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+# 2) Pruebas: si una falla, la imagen no se construye
+FROM deps AS test
+COPY src ./src
+COPY test ./test
+USER 1000:1000
+RUN node --test test/*.test.js
+
+# 3) Imagen final: sin pruebas ni gestores de paquetes
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS final
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn*
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json ./
+COPY --from=deps /app/node_modules ./node_modules
+# Se copia desde la etapa de pruebas para obligar a que se ejecuten
+COPY --from=test /app/src ./src
+# Usuario "node" de la imagen, por numero (nunca root)
+USER 1000:1000
+EXPOSE 3000
+CMD ["node", "src/server.js"]

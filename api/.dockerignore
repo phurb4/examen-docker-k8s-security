@@ -1,0 +1,7 @@
+# Solo entra a la construccion lo que se usa
+*
+!package.json
+!package-lock.json
+!src/*.js
+!test/*.js
+!test/*.mjs
