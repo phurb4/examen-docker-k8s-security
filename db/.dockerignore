@@ -1,0 +1,5 @@
+# Solo entra a la imagen lo que se necesita
+*
+!initdb/
+!initdb/*.sh
+!initdb/*.sql

@@ -1,0 +1,17 @@
+# Contrasenas y claves: nunca al repositorio
+secrets/
+.env
+.env.*
+*.pem
+*.key
+
+# Material de las clases
+*.srt
+*.vtt
+
+# Resultados y temporales locales
+reports/
+node_modules/
+.superpowers/
+Thumbs.db
+.DS_Store
