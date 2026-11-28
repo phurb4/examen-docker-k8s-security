@@ -71,6 +71,19 @@ try {
     if ($uid -eq '101') { Write-Host 'OK    el Front End no corre como root (uid 101)' }
     else { Write-Host "FALLA usuario del Front End :: uid=$uid"; $fallas++ }
 
+    # Los tres contenedores deben llegar a estado healthy.
+    $formato = '{{if .State.Health}}{{.State.Health.Status}}{{else}}ninguno{{end}}'
+    foreach ($c in @($db, $api, $web)) {
+        $limite = (Get-Date).AddSeconds(60)
+        do {
+            $salud = "$(docker inspect $c --format $formato)".Trim()
+            if ($salud -ne 'starting') { break }
+            Start-Sleep -Seconds 2
+        } while ((Get-Date) -lt $limite)
+        if ($salud -eq 'healthy') { Write-Host "OK    $c esta healthy" }
+        else { Write-Host "FALLA salud de $c :: $salud"; $fallas++ }
+    }
+
     if ($Revisar) { Read-Host 'Abri http://127.0.0.1:8080 y, cuando termines, presiona Enter aca' | Out-Null }
 }
 catch {

@@ -29,4 +29,7 @@ COPY --from=test /app/src ./src
 # Usuario "node" de la imagen, por numero (nunca root)
 USER 1000:1000
 EXPOSE 3000
+# Comprueba solo que la API responda; no depende de la base
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
+    CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/health/live').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 CMD ["node", "src/server.js"]

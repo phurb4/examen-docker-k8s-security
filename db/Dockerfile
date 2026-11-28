@@ -10,3 +10,7 @@ COPY --chmod=0444 initdb/02-seed.sql /docker-entrypoint-initdb.d/02-seed.sql
 
 # Usuario postgres de la imagen, por numero (nunca root)
 USER 70:70
+
+# Usa la red local (127.0.0.1): durante la carga inicial la base todavia no la atiende
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["sh", "-c", "pg_isready -h 127.0.0.1 || exit 1"]

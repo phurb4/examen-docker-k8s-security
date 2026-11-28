@@ -11,4 +11,7 @@ COPY --chmod=0444 public/styles.css /usr/share/nginx/html/styles.css
 # Usuario nginx de la imagen, por numero (nunca root)
 USER 101:101
 EXPOSE 8080
+# Comprueba que Nginx entregue la pagina; no depende de la API
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
 CMD ["nginx", "-g", "daemon off;"]
