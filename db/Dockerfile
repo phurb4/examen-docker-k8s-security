@@ -5,13 +5,8 @@ FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb715
 
 ENV POSTGRES_DB=findings
 
-# Dos correcciones de vulnerabilidades criticas y altas:
-# - gosu: solo se usa si la base arranca como root y esta arranca como usuario 70. Se quita
-#   porque su biblioteca de Go era vulnerable.
-# - libxml2: la base todavia trae la 2.13.9-r2. Cuando haya una base corregida,
-#   actualizar el digest y quitar la actualizacion.
-RUN rm /usr/local/bin/gosu \
-    && apk add --no-cache libxml2=2.13.9-r5
+# RAMA DE PRUEBA, NO UNIR A main: se quitaron a proposito las correcciones de gosu y libxml2
+# para comprobar que el control de Trivy frena el pipeline.
 
 COPY --chmod=0555 initdb/01-schema.sh /docker-entrypoint-initdb.d/01-schema.sh
 COPY --chmod=0444 initdb/02-seed.sql /docker-entrypoint-initdb.d/02-seed.sql
