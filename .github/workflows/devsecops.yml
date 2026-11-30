@@ -1,5 +1,5 @@
 # Pipeline DevSecOps: primero controla el codigo; si pasa, construye y escanea las tres imagenes.
-# Todavia no publica imagenes.
+# Solo al subir cambios a main, y si todo pasa, publica en GHCR las mismas imagenes escaneadas.
 name: devsecops
 
 on:
@@ -100,3 +100,59 @@ jobs:
         run: |
           docker run --rm --network none -v "$PWD/reports:/reports:ro" "$TRIVY_IMAGE" \
             convert --ignorefile= --severity CRITICAL,HIGH --exit-code 1 --format table "/reports/trivy-$IMAGEN.json"
+
+      # Solo en main: pasa a "publicar" la misma imagen escaneada. No corre si fallo un paso anterior
+      - name: Guardar la imagen aprobada
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imagen-${{ matrix.imagen }}
+          path: ${{ runner.temp }}/imagen/imagen.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publicar:
+    name: Publicar en GHCR
+    # Espera a los controles y a las tres imagenes: si algo falla, no se publica ninguna
+    needs: [controles, imagenes]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Unico trabajo con permiso para escribir paquetes. No descarga el codigo ni construye
+    permissions:
+      packages: write
+    steps:
+      # La accion falla si un archivo no coincide con su huella. Queda una carpeta por imagen
+      - name: Recibir las tres imagenes escaneadas
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: imagen-*
+          path: ${{ runner.temp }}/imagenes
+
+      # Credencial temporal del run, entregada por la entrada estandar para que no quede en el comando
+      - name: Iniciar sesion en GHCR
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      # shell: bash hace que tambien falle si falla una parte de una tuberia
+      - name: Publicar y anotar los digest
+        shell: bash
+        run: |
+          destino="ghcr.io/${GITHUB_REPOSITORY,,}"
+          version="1.0.0-${GITHUB_SHA::7}"
+          # Primero se cargan las tres: si falta alguna, no se publica ninguna
+          for nombre in db api frontend; do
+            docker load -i "$RUNNER_TEMP/imagenes/imagen-$nombre/imagen.tar"
+          done
+          for nombre in db api frontend; do
+            docker tag "vulnreg-$nombre:ci" "$destino/$nombre:$version"
+            docker push "$destino/$nombre:$version"
+            digest=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$destino/$nombre:$version" | grep "^$destino/$nombre@sha256:")
+            echo "$nombre:$version  $digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Cerrar sesion
+        if: ${{ always() }}
+        run: docker logout ghcr.io
