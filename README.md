@@ -57,3 +57,45 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-compose.ps1
 ```
 
 La prueba usa un proyecto aparte con contraseñas y volumen temporales, y al terminar los elimina.
+
+## Ejecutar en Kubernetes
+
+Probado en Docker Desktop con un cluster **kind** de un nodo, Kubernetes 1.36.1.
+Requisitos: Docker Desktop con el almacén de imágenes containerd, el cluster creado desde la sección
+Kubernetes y `kubectl` apuntando a `docker-desktop`. El puerto 8080 tiene que estar libre.
+
+Desde la carpeta del repositorio:
+
+```powershell
+kubectl config current-context
+powershell -ExecutionPolicy Bypass -File .\scripts\init-secrets.ps1
+docker compose build
+kubectl apply -f k8s/00-namespace.yaml
+powershell -ExecutionPolicy Bypass -File .\scripts\k8s-secret.ps1
+kubectl apply -f k8s/
+kubectl rollout status statefulset/db -n findings --timeout=180s
+kubectl rollout status deployment/api -n findings --timeout=120s
+kubectl rollout status deployment/frontend -n findings --timeout=120s
+kubectl port-forward -n findings service/frontend 8080:8080 --address 127.0.0.1
+```
+
+El primer comando tiene que responder `docker-desktop`. El último queda abierto: mientras tanto,
+la aplicación está en <http://127.0.0.1:8080>. Se cierra con `Ctrl+C`.
+
+- Las contraseñas llegan al cluster como el Secret `db-credentials`, creado desde tus archivos locales.
+  No está en el repositorio. Si ya existe, el script no lo cambia.
+- Las imágenes se usan desde tu PC. Si reconstruís una con la misma etiqueta `:dev`, el cluster puede
+  seguir usando la copia anterior.
+- **Cuidado:** `kubectl delete namespace findings` borra la aplicación y también sus datos.
+
+| Archivo en `k8s/` | Contenido |
+|---|---|
+| `00-namespace.yaml` | Espacio `findings` con las reglas Pod Security `restricted` |
+| `10-config.yaml` | Configuración sin claves |
+| `20-db.yaml` | Base de datos con disco persistente |
+| `30-api.yaml` | API |
+| `40-frontend.yaml` | Front End |
+
+Todos los servicios son internos (`ClusterIP`). Los pods corren sin root, sin token del cluster,
+con el sistema de archivos de solo lectura, sin capacidades y con límites de recursos y controles de salud.
+Todavía no hay reglas de red (NetworkPolicy) entre los pods.

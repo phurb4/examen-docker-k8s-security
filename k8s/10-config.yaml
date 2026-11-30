@@ -1,0 +1,11 @@
+# Configuracion no sensible de la API. Las claves van en el Secret, que no esta en el repositorio.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: findings
+data:
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_NAME: findings
+  DB_USER: findings_app
