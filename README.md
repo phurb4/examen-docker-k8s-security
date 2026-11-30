@@ -95,7 +95,27 @@ la aplicación está en <http://127.0.0.1:8080>. Se cierra con `Ctrl+C`.
 | `20-db.yaml` | Base de datos con disco persistente |
 | `30-api.yaml` | API |
 | `40-frontend.yaml` | Front End |
+| `50-networkpolicy.yaml` | Reglas de red |
 
 Todos los servicios son internos (`ClusterIP`). Los pods corren sin root, sin token del cluster,
 con el sistema de archivos de solo lectura, sin capacidades y con límites de recursos y controles de salud.
-Todavía no hay reglas de red (NetworkPolicy) entre los pods.
+
+### Reglas de red
+
+`50-networkpolicy.yaml` niega todo y permite solo:
+
+| Desde | Hacia |
+|---|---|
+| Front End | API, puerto 3000 |
+| API | Base de datos, puerto 5432 |
+| Front End y API | DNS del cluster, puerto 53 |
+
+Las reglas no le permiten a la base iniciar conexiones. La prueba confirma que el Front End y la API no salen a internet. Se probó en el cluster kind de Docker Desktop;
+otro cluster tiene que usar una red que aplique NetworkPolicy. Para comprobarlo, con la aplicación desplegada:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\test-netpol.ps1
+```
+
+La prueba revisa 2 conexiones permitidas y 10 bloqueadas. Crea un pod temporal en el namespace `default`
+y lo borra al terminar. Usa la imagen local `vulnreg-api:dev`.
