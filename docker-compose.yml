@@ -1,0 +1,82 @@
+# Registro de vulnerabilidades: Front End, API y base de datos.
+# Antes del primer uso se generan las contrasenas con scripts/init-secrets.ps1 (ver README).
+name: vulnreg
+
+# Protecciones comunes a los tres servicios
+x-proteccion: &proteccion
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  db:
+    <<: *proteccion
+    build: ./db
+    image: vulnreg-db:dev
+    user: "70:70"
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets:
+      - db_admin_password
+      - db_app_password
+    volumes:
+      - dbdata:/var/lib/postgresql
+    # Unicos lugares donde puede escribir, ademas del volumen de datos
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    networks:
+      - back
+
+  api:
+    <<: *proteccion
+    build:
+      context: ./api
+      target: final
+    image: vulnreg-api:dev
+    user: "1000:1000"
+    environment:
+      DB_HOST: db
+    secrets:
+      - db_app_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - front
+      - back
+
+  frontend:
+    <<: *proteccion
+    build: ./frontend
+    image: vulnreg-frontend:dev
+    user: "101:101"
+    tmpfs:
+      - /tmp
+    # Unico puerto publicado, y solo para esta PC
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - front
+
+networks:
+  front:
+  # Red interna: solo la API y la base, sin salida a otras redes
+  back:
+    internal: true
+
+volumes:
+  dbdata:
+
+# Archivos locales que Git ignora. SECRETS_DIR solo lo cambia la prueba automatica.
+secrets:
+  db_admin_password:
+    file: ${SECRETS_DIR:-./secrets}/db_admin_password.txt
+  db_app_password:
+    file: ${SECRETS_DIR:-./secrets}/db_app_password.txt
