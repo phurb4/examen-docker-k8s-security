@@ -119,3 +119,46 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-netpol.ps1
 
 La prueba revisa 2 conexiones permitidas y 10 bloqueadas. Crea un pod temporal en el namespace `default`
 y lo borra al terminar. Usa la imagen local `vulnreg-api:dev`.
+
+## SBOM y firma de las imágenes
+
+Las imágenes firmadas son las que el pipeline publicó desde el commit `98f9ebd` (etiqueta `1.0.0-98f9ebd`).
+La firma corresponde a cada **digest**, no a la etiqueta. Otras versiones publicadas no quedan cubiertas por estas firmas.
+
+| Imagen | SBOM (SPDX 2.3, generado con Syft 1.57.2) |
+|---|---|
+| `ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256` | [`sbom/db.spdx.json`](sbom/db.spdx.json) |
+| `ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987` | [`sbom/api.spdx.json`](sbom/api.spdx.json) |
+| `ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6` | [`sbom/frontend.spdx.json`](sbom/frontend.spdx.json) |
+
+Cada imagen está firmada con cosign y tiene su SBOM como atestación firmada. Se firmó con una clave propia,
+desde la PC del autor y no desde el pipeline. La clave pública es [`cosign.pub`](cosign.pub); la privada no está en el repositorio.
+
+### Verificar
+
+Requisito: cosign (probado con la versión 3.1.6). Ejecutá los comandos desde la carpeta del repositorio.
+Si los paquetes piden autenticación, primero hay que iniciar sesión en `ghcr.io` con una cuenta que tenga acceso.
+
+Firma:
+
+```shell
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6
+```
+
+Atestación del SBOM (la salida es larga porque incluye el SBOM codificado):
+
+```shell
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6
+```
+
+Una verificación correcta termina con código `0`. Con otra clave pública tiene que fallar.
+
+**Por qué `--insecure-ignore-tlog=true`:** las firmas no se registraron en el registro público de transparencia (Rekor),
+para no publicar ahí datos mientras el repositorio y los paquetes eran privados. Esa opción omite la búsqueda en el registro;
+la firma se sigue comprobando contra `cosign.pub`. cosign muestra una advertencia porque se pierde algo: no hay un registro público
+e independiente de cuándo se firmó. La verificación demuestra que firmó quien tiene la clave privada que corresponde a `cosign.pub`;
+por sí sola no demuestra con qué pipeline se construyó la imagen.
