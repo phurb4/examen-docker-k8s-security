@@ -12,8 +12,11 @@ ENV POSTGRES_DB=findings
 #   actualizar el digest y quitar la actualizacion.
 # - OpenSSL (libcrypto3 y libssl3): CVE-2026-107494 y CVE-2026-124709 (altas), corregidas en
 #   3.5.10-r0. La base trae la 3.5.9-r0. Cuando haya una base corregida, quitar la actualizacion.
+# BusyBox (busybox, busybox-binsh y ssl_client): CVE-2026-140044 (alta), corregida en 1.37.0-r32;
+# la base trae la 1.37.0-r31. Cuando haya una base corregida, quitar la actualizacion.
 RUN rm /usr/local/bin/gosu \
-    && apk add --no-cache libxml2=2.13.9-r5 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0
+    && apk add --no-cache libxml2=2.13.9-r5 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
+    busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32
 
 COPY --chmod=0555 initdb/01-schema.sh /docker-entrypoint-initdb.d/01-schema.sh
 COPY --chmod=0444 initdb/02-seed.sql /docker-entrypoint-initdb.d/02-seed.sql
