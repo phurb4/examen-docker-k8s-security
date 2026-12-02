@@ -1,0 +1,11 @@
+# Bonus: espacio aislado para un agente de IA de prueba.
+# El cluster rechaza los pods que no cumplan "restricted" (sin root, sin privilegios, sin hostPath).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agente-sandbox
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.36
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: v1.36

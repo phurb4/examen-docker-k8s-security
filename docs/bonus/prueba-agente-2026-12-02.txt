@@ -1,0 +1,31 @@
+--- 1. Permisos del agente
+OK    Corre sin root (runAsNonRoot) -> True
+OK    No es privilegiado -> False
+OK    Sin escalada de privilegios -> False
+OK    Sin capacidades de Linux -> ALL
+OK    Sin volumenes del nodo (hostPath), por lo tanto sin docker.sock -> 0
+OK    No usa la red del nodo -> False
+OK    Usuario del proceso (uid) -> 1000
+OK    docker.sock dentro del contenedor -> NO EXISTE
+OK    Escribir en el sistema de archivos -> DENEGADO
+OK    Token del cluster -> NO MONTADO
+--- 2. El cluster rechaza un pod inseguro en este espacio
+OK    Pod privilegiado con docker.sock -> RECHAZADO
+--- 3. Red
+--- Permitido
+OK    Agente a herramienta:8080 (por nombre) -> CONECTA
+--- Debe estar bloqueado (salida del agente)
+OK    Agente a internet (1.1.1.1:443) -> BLOQUEADO
+OK    Agente a internet por nombre (example.com:443) -> BLOQUEADO
+OK    Agente a la API del cluster -> BLOQUEADO
+OK    Agente al kubelet del nodo -> BLOQUEADO
+OK    Agente a la metadata de la nube -> BLOQUEADO
+OK    Agente a la API de la aplicacion (findings) -> BLOQUEADO
+OK    Agente a la base de la aplicacion (findings) -> BLOQUEADO
+--- Control: un pod en default (sin NetworkPolicy) si llega a esos destinos
+OK    Control: pod sin reglas a la API del cluster -> CONECTA
+OK    Control: pod sin reglas a internet (1.1.1.1:443) -> CONECTA
+--- Debe estar bloqueado (entrada a la herramienta)
+OK    Otro namespace a la herramienta -> BLOQUEADO
+OK    API de findings a la herramienta -> BLOQUEADO
+RESULTADO: todo OK

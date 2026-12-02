@@ -1,0 +1,67 @@
+# Destino permitido del agente: un servicio de prueba que responde "ok" en el puerto 8080.
+# Representa la unica herramienta o API a la que el agente tiene permiso de llegar.
+apiVersion: v1
+kind: Service
+metadata:
+  name: herramienta
+  namespace: agente-sandbox
+spec:
+  type: ClusterIP
+  selector:
+    app: herramienta
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: herramienta
+  namespace: agente-sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: herramienta
+  template:
+    metadata:
+      labels:
+        app: herramienta
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: herramienta
+          # Misma imagen firmada de la API; solo se cambia el comando (un servidor HTTP minimo)
+          image: ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9
+          imagePullPolicy: IfNotPresent
+          command: ["node", "-e", "require('http').createServer((q,r)=>r.end('ok')).listen(8080)"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 25m
+              memory: 48Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10

@@ -1,0 +1,59 @@
+# Agente de prueba: un contenedor que se queda esperando. Sirve para comprobar el aislamiento
+# (permisos y red); no usa ninguna clave ni ningun servicio de IA.
+# Sin root, sin privilegios, sin docker.sock (no monta ningun volumen del nodo),
+# sin token del cluster y con el sistema de archivos de solo lectura.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agente
+  namespace: agente-sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agente
+  template:
+    metadata:
+      labels:
+        app: agente
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      hostNetwork: false
+      hostPID: false
+      hostIPC: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agente
+          image: ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9
+          imagePullPolicy: IfNotPresent
+          command: ["node", "-e", "setInterval(()=>{},1000)"]
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 48Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            exec:
+              command: ["node", "-e", "process.exit(0)"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["node", "-e", "process.exit(0)"]
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 5

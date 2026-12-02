@@ -1,0 +1,64 @@
+# Reglas de red del agente: se niega todo y se permite solo
+#   agente -> DNS del cluster (puerto 53) y agente -> herramienta (puerto 8080).
+# Todo lo demas queda bloqueado: internet, la API del cluster, el nodo, la metadata de la nube
+# y los pods de otros espacios (por ejemplo la aplicacion en "findings").
+# Cada camino se permite en los dos extremos: la salida de uno y la entrada del otro.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: negar-todo
+  namespace: agente-sandbox
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agente
+  namespace: agente-sandbox
+spec:
+  podSelector:
+    matchLabels:
+      app: agente
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app: herramienta
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+# La herramienta solo recibe conexiones del agente y no inicia ninguna
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: herramienta
+  namespace: agente-sandbox
+spec:
+  podSelector:
+    matchLabels:
+      app: herramienta
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: agente
+      ports:
+        - protocol: TCP
+          port: 8080

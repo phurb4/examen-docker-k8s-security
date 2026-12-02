@@ -1,0 +1,14 @@
+--- recursos ---
+NAME             STATUS   AGE    LABELS
+agente-sandbox   Active   2m8s   kubernetes.io/metadata.name=agente-sandbox,pod-security.kubernetes.io/enforce-version=v1.36,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn-version=v1.36,pod-security.kubernetes.io/warn=restricted
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/agente-7cc8844bc7-d7dl8        1/1     Running   0          2m7s
+pod/herramienta-59bc5f7ffc-sgvwx   1/1     Running   0          2m7s
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/herramienta   ClusterIP   10.96.168.183   <none>        8080/TCP   2m9s
+
+NAME                                          POD-SELECTOR      AGE
+networkpolicy.networking.k8s.io/agente        app=agente        2m8s
+networkpolicy.networking.k8s.io/herramienta   app=herramienta   2m8s
+networkpolicy.networking.k8s.io/negar-todo    <none>            2m8s

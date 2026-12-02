@@ -18,6 +18,7 @@ No la expongas a una red ni a internet.
 |---|---|
 | Reporte del escaneo de vulnerabilidades (PDF) | [`docs/escaneo/escaneo-1.0.0-8d5cf1a.pdf`](docs/escaneo/escaneo-1.0.0-8d5cf1a.pdf) |
 | Reportes reproducibles de Trivy, JSON y SARIF, generados por el pipeline (run 46802374421) | [`docs/escaneo/`](docs/escaneo/) |
+| Bonus: manifiestos del agente en sandbox y evidencia de la prueba | [`k8s/agente-sandbox/`](k8s/agente-sandbox/) y [`docs/bonus/`](docs/bonus/) |
 | Bitácora de uso de IA (PDF) | [`docs/bitacora-ia.pdf`](docs/bitacora-ia.pdf) |
 | SBOM de cada imagen (SPDX) y clave pública para verificar firmas | [`sbom/`](sbom/) y [`cosign.pub`](cosign.pub) |
 | Workflow del pipeline | [`.github/workflows/devsecops.yml`](.github/workflows/devsecops.yml) |
@@ -149,6 +150,42 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-netpol.ps1
 
 La prueba revisa 2 conexiones permitidas y 10 bloqueadas. Crea un pod temporal en el namespace `default`
 y lo borra al terminar. Usa la imagen de la API publicada, por digest.
+
+## Bonus: agente de IA de prueba en un sandbox
+
+Manifiestos en [`k8s/agente-sandbox/`](k8s/agente-sandbox/). Es un espacio aparte (`agente-sandbox`) para un agente de IA de prueba,
+aislado del resto del cluster. **El "agente" es un contenedor de prueba que se queda esperando**: no usa ninguna clave ni ningún servicio de IA.
+Sirve para demostrar el aislamiento, que es lo que se pide. Usa la imagen firmada de la API, por digest, con otro comando.
+
+| Archivo | Contenido |
+|---|---|
+| `00-namespace.yaml` | Espacio `agente-sandbox` con Pod Security `restricted` |
+| `10-herramienta.yaml` | Único destino permitido del agente: un servicio de prueba en el puerto 8080 |
+| `20-agente.yaml` | El agente: sin root, sin privilegios, sin capacidades, sistema de archivos de solo lectura, sin token del cluster y **sin ningún volumen del nodo** (por lo tanto sin `docker.sock`) |
+| `30-networkpolicy.yaml` | Se niega todo y se permite solo agente a DNS del cluster y agente a herramienta (puerto 8080) |
+
+Para crearlo, con la aplicación de `findings` ya desplegada (la prueba también usa sus pods):
+
+```powershell
+kubectl apply -f k8s/agente-sandbox/00-namespace.yaml
+kubectl apply -f k8s/agente-sandbox/
+kubectl rollout status deployment/herramienta -n agente-sandbox --timeout=120s
+kubectl rollout status deployment/agente -n agente-sandbox --timeout=120s
+powershell -ExecutionPolicy Bypass -File .\scripts\test-agente.ps1
+```
+
+La prueba (`scripts/test-agente.ps1`) revisa tres cosas y termina con `RESULTADO: todo OK`:
+
+1. **Permisos del agente (10 comprobaciones):** sin root (uid 1000), sin privilegios, sin capacidades, sin volúmenes del nodo, `docker.sock` inexistente, escritura denegada y token del cluster no montado.
+2. **Rechazo del cluster:** un pod privilegiado que monta `docker.sock` es rechazado por Pod Security `restricted`.
+3. **Red:** 1 conexión permitida (agente a la herramienta) y 9 bloqueadas: internet por IP y por nombre, la API del cluster, el kubelet del nodo, la metadata de la nube, la API y la base de la aplicación en `findings`, y la entrada a la herramienta desde otro namespace y desde `findings`.
+   Incluye un **control**: un pod sin NetworkPolicy en `default` sí llega a la API del cluster y a internet, lo que demuestra que el bloqueo lo causa la NetworkPolicy y no la falta de conexión.
+
+Evidencia de la ejecución del 02/12/2026: [`docs/bonus/`](docs/bonus/).
+
+Límites: el agente puede consultar el DNS del cluster, y CoreDNS reenvía nombres externos; esta prueba demuestra que las conexiones salientes quedan bloqueadas,
+pero no evita ni prueba la filtración de datos mediante consultas DNS. Tampoco se probó un agente de IA real. Se probó en el cluster kind de Docker Desktop;
+otro cluster tiene que usar una red que aplique NetworkPolicy. Para borrar todo: `kubectl delete namespace agente-sandbox`.
 
 ## Pipeline DevSecOps
 
