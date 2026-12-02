@@ -12,6 +12,21 @@ Los datos de ejemplo son ficticios.
 **La aplicación no tiene inicio de sesión.** Se publica solo en la propia PC (`127.0.0.1`).
 No la expongas a una red ni a internet.
 
+## Imágenes publicadas
+
+Las tres imágenes están en GHCR (versión `1.0.0-8d5cf1a`). Los paquetes son públicos: se descargan sin iniciar sesión.
+Para reproducibilidad se usan **por digest**, que identifica una imagen exacta.
+
+| Parte | Imagen | Digest |
+|---|---|---|
+| Base de datos | `ghcr.io/phurb4/examen-docker-k8s-security/db:1.0.0-8d5cf1a` | `sha256:d1df4eb414de16597aa299717a86575de616a1cd2cf12addcae04346c04fe9c5` |
+| API | `ghcr.io/phurb4/examen-docker-k8s-security/api:1.0.0-8d5cf1a` | `sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9` |
+| Front End | `ghcr.io/phurb4/examen-docker-k8s-security/frontend:1.0.0-8d5cf1a` | `sha256:a5f809dd2bb80e74704e0f1a4c28a3b1908dbb75740c7d96b2a039fe8d022bd6` |
+
+Para descargar una: `docker pull ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9`
+(cambiá `api` y el digest por los de la parte que quieras). Docker Compose construye las imágenes desde las carpetas `db`, `api` y `frontend`;
+Kubernetes usa las publicadas.
+
 ## Ejecutar con Docker Compose
 
 Requisitos: Git y Docker con Docker Compose. Los comandos son para PowerShell en Windows.
@@ -86,6 +101,9 @@ la aplicación está en <http://127.0.0.1:8080>. Se cierra con `Ctrl+C`.
 - Las imágenes se descargan de GHCR **por digest** (las tres firmadas, etiqueta `1.0.0-8d5cf1a`, ver la sección de firma);
   no hace falta construir nada en tu PC. Los digest están en `k8s/20-db.yaml`, `k8s/30-api.yaml` y `k8s/40-frontend.yaml`.
 - **Cuidado:** `kubectl delete namespace findings` borra la aplicación y también sus datos.
+- Al crear todo de una vez, en los primeros segundos la API puede registrar `Connection terminated due to connection timeout`:
+  arrancó antes de que la base estuviera lista. Se recupera sola; comprobá con `kubectl logs -n findings deployment/api` que no
+  aparezcan errores nuevos y que los pods sigan en `Running`.
 
 | Archivo en `k8s/` | Contenido |
 |---|---|
@@ -118,6 +136,21 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-netpol.ps1
 
 La prueba revisa 2 conexiones permitidas y 10 bloqueadas. Crea un pod temporal en el namespace `default`
 y lo borra al terminar. Usa la imagen de la API publicada, por digest.
+
+## Pipeline DevSecOps
+
+El workflow `.github/workflows/devsecops.yml` (GitHub Actions) corre en cada `push`, en cada `pull_request` y a mano
+(*Run workflow*, `workflow_dispatch`). Permisos por defecto: solo lectura del código. Tiene tres partes:
+
+1. **Secretos y linters** (`controles`): busca secretos en todo el historial con gitleaks, revisa los Dockerfile con hadolint
+   y los manifiestos de `k8s/` con kube-linter. Si algo falla, no sigue.
+2. **Imágenes** (`imagenes`, una por cada servicio): construye la imagen, la escanea con Trivy y guarda los reportes JSON y SARIF
+   como artefactos del run (se bajan desde la pestaña *Actions*). El paso de control **falla si hay vulnerabilidades o secretos
+   CRITICAL o HIGH**, sin listas para ignorar hallazgos.
+3. **Publicar en GHCR** (`publicar`): solo corre en un `push` a `main`, después de que todo lo anterior pasó. Es el único trabajo con
+   permiso para escribir paquetes. Las herramientas y acciones externas están fijadas por versión o digest.
+
+La firma con cosign y el SBOM no los hace el pipeline: se hicieron a mano en la PC del autor (ver la sección siguiente).
 
 ## SBOM y firma de las imágenes
 
