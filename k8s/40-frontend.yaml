@@ -37,7 +37,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: vulnreg-frontend:dev
+          image: ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false

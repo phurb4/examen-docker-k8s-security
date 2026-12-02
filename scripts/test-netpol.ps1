@@ -56,7 +56,7 @@ spec:
       type: RuntimeDefault
   containers:
     - name: prueba
-      image: vulnreg-api:dev
+      image: ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987
       imagePullPolicy: IfNotPresent
       command: ["node", "-e", "setTimeout(()=>{},600000)"]
       securityContext:

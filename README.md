@@ -69,7 +69,6 @@ Desde la carpeta del repositorio:
 ```powershell
 kubectl config current-context
 powershell -ExecutionPolicy Bypass -File .\scripts\init-secrets.ps1
-docker compose build
 kubectl apply -f k8s/00-namespace.yaml
 powershell -ExecutionPolicy Bypass -File .\scripts\k8s-secret.ps1
 kubectl apply -f k8s/
@@ -84,8 +83,8 @@ la aplicación está en <http://127.0.0.1:8080>. Se cierra con `Ctrl+C`.
 
 - Las contraseñas llegan al cluster como el Secret `db-credentials`, creado desde tus archivos locales.
   No está en el repositorio. Si ya existe, el script no lo cambia.
-- Las imágenes se usan desde tu PC. Si reconstruís una con la misma etiqueta `:dev`, el cluster puede
-  seguir usando la copia anterior.
+- Las imágenes se descargan de GHCR **por digest** (las tres firmadas, etiqueta `1.0.0-98f9ebd`, ver la sección de firma);
+  no hace falta construir nada en tu PC. Los digest están en `k8s/20-db.yaml`, `k8s/30-api.yaml` y `k8s/40-frontend.yaml`.
 - **Cuidado:** `kubectl delete namespace findings` borra la aplicación y también sus datos.
 
 | Archivo en `k8s/` | Contenido |
@@ -118,7 +117,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-netpol.ps1
 ```
 
 La prueba revisa 2 conexiones permitidas y 10 bloqueadas. Crea un pod temporal en el namespace `default`
-y lo borra al terminar. Usa la imagen local `vulnreg-api:dev`.
+y lo borra al terminar. Usa la imagen de la API publicada, por digest.
 
 ## SBOM y firma de las imágenes
 
@@ -137,7 +136,7 @@ desde la PC del autor y no desde el pipeline. La clave pública es [`cosign.pub`
 ### Verificar
 
 Requisito: cosign (probado con la versión 3.1.6). Ejecutá los comandos desde la carpeta del repositorio.
-Si los paquetes piden autenticación, primero hay que iniciar sesión en `ghcr.io` con una cuenta que tenga acceso.
+Los tres paquetes de imágenes son públicos: no hace falta iniciar sesión en `ghcr.io`.
 
 Firma:
 

@@ -39,7 +39,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: db
-          image: vulnreg-db:dev
+          image: ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
