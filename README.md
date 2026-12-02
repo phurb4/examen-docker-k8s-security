@@ -83,7 +83,7 @@ la aplicación está en <http://127.0.0.1:8080>. Se cierra con `Ctrl+C`.
 
 - Las contraseñas llegan al cluster como el Secret `db-credentials`, creado desde tus archivos locales.
   No está en el repositorio. Si ya existe, el script no lo cambia.
-- Las imágenes se descargan de GHCR **por digest** (las tres firmadas, etiqueta `1.0.0-98f9ebd`, ver la sección de firma);
+- Las imágenes se descargan de GHCR **por digest** (las tres firmadas, etiqueta `1.0.0-8d5cf1a`, ver la sección de firma);
   no hace falta construir nada en tu PC. Los digest están en `k8s/20-db.yaml`, `k8s/30-api.yaml` y `k8s/40-frontend.yaml`.
 - **Cuidado:** `kubectl delete namespace findings` borra la aplicación y también sus datos.
 
@@ -121,14 +121,14 @@ y lo borra al terminar. Usa la imagen de la API publicada, por digest.
 
 ## SBOM y firma de las imágenes
 
-Las imágenes firmadas son las que el pipeline publicó desde el commit `98f9ebd` (etiqueta `1.0.0-98f9ebd`).
+Las imágenes firmadas son las que el pipeline publicó desde el commit `8d5cf1a` (etiqueta `1.0.0-8d5cf1a`).
 La firma corresponde a cada **digest**, no a la etiqueta. Otras versiones publicadas no quedan cubiertas por estas firmas.
 
 | Imagen | SBOM (SPDX 2.3, generado con Syft 1.57.2) |
 |---|---|
-| `ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256` | [`sbom/db.spdx.json`](sbom/db.spdx.json) |
-| `ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987` | [`sbom/api.spdx.json`](sbom/api.spdx.json) |
-| `ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6` | [`sbom/frontend.spdx.json`](sbom/frontend.spdx.json) |
+| `ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:d1df4eb414de16597aa299717a86575de616a1cd2cf12addcae04346c04fe9c5` | [`sbom/db.spdx.json`](sbom/db.spdx.json) |
+| `ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9` | [`sbom/api.spdx.json`](sbom/api.spdx.json) |
+| `ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:a5f809dd2bb80e74704e0f1a4c28a3b1908dbb75740c7d96b2a039fe8d022bd6` | [`sbom/frontend.spdx.json`](sbom/frontend.spdx.json) |
 
 Cada imagen está firmada con cosign y tiene su SBOM como atestación firmada. Se firmó con una clave propia,
 desde la PC del autor y no desde el pipeline. La clave pública es [`cosign.pub`](cosign.pub); la privada no está en el repositorio.
@@ -141,17 +141,17 @@ Los tres paquetes de imágenes son públicos: no hace falta iniciar sesión en `
 Firma:
 
 ```shell
-cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256
-cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987
-cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:d1df4eb414de16597aa299717a86575de616a1cd2cf12addcae04346c04fe9c5
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9
+cosign verify --key cosign.pub --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:a5f809dd2bb80e74704e0f1a4c28a3b1908dbb75740c7d96b2a039fe8d022bd6
 ```
 
 Atestación del SBOM (la salida es larga porque incluye el SBOM codificado):
 
 ```shell
-cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:71db8c69f4ed3d920d1247a0f2781700cf01c55715e4f01873bf661883749256
-cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c8ed05d7473e2878bffa714cc319db45df4ce11ec1e6e6ec42442ad0c3376987
-cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:91aa87bc6349d69c1ca89548735445b8ef3c88bd0463c9509f295f28fb827eb6
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:d1df4eb414de16597aa299717a86575de616a1cd2cf12addcae04346c04fe9c5
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9
+cosign verify-attestation --key cosign.pub --type spdxjson --insecure-ignore-tlog=true ghcr.io/phurb4/examen-docker-k8s-security/frontend@sha256:a5f809dd2bb80e74704e0f1a4c28a3b1908dbb75740c7d96b2a039fe8d022bd6
 ```
 
 Una verificación correcta termina con código `0`. Con otra clave pública tiene que fallar.
