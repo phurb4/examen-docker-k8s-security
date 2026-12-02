@@ -12,6 +12,19 @@ Los datos de ejemplo son ficticios.
 **La aplicación no tiene inicio de sesión.** Se publica solo en la propia PC (`127.0.0.1`).
 No la expongas a una red ni a internet.
 
+## Documentación de la entrega
+
+| Qué | Dónde |
+|---|---|
+| Reporte del escaneo de vulnerabilidades (PDF) | [`docs/escaneo/escaneo-1.0.0-8d5cf1a.pdf`](docs/escaneo/escaneo-1.0.0-8d5cf1a.pdf) |
+| Reportes reproducibles de Trivy, JSON y SARIF, generados por el pipeline (run 46802374421) | [`docs/escaneo/`](docs/escaneo/) |
+| Bitácora de uso de IA (PDF) | [`docs/bitacora-ia.pdf`](docs/bitacora-ia.pdf) |
+| SBOM de cada imagen (SPDX) y clave pública para verificar firmas | [`sbom/`](sbom/) y [`cosign.pub`](cosign.pub) |
+| Workflow del pipeline | [`.github/workflows/devsecops.yml`](.github/workflows/devsecops.yml) |
+
+Los reportes de `docs/escaneo/` son copias de los artefactos del run
+<https://github.com/phurb4/examen-docker-k8s-security/actions/runs/46802374421>, que GitHub conserva hasta 2027.
+
 ## Imágenes publicadas
 
 Las tres imágenes están en GHCR (versión `1.0.0-8d5cf1a`). Los paquetes son públicos: se descargan sin iniciar sesión.

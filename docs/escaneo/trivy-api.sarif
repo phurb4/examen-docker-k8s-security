@@ -1,0 +1,191 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Trivy Vulnerability Scanner",
+          "informationUri": "https://github.com/aquasecurity/trivy",
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "CVE-2026-140044",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": ""
+              },
+              "fullDescription": {
+                "text": "Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-140044",
+              "help": {
+                "text": "Vulnerability CVE-2026-140044\nSeverity: UNKNOWN\nPackage: ssl_client\nFixed Version: 1.37.0-r32\nLink: [CVE-2026-140044](https://avd.aquasec.com/nvd/cve-2026-140044)\nAlpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.",
+                "markdown": "**Vulnerability CVE-2026-140044**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|UNKNOWN|ssl_client|1.37.0-r32|[CVE-2026-140044](https://avd.aquasec.com/nvd/cve-2026-140044)|\n\nAlpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-4738",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "Improper Restriction of Operations within the Bounds of a Memory Buffe ..."
+              },
+              "fullDescription": {
+                "text": "Improper Restriction of Operations within the Bounds of a Memory Buffer vulnerability in OSGeo gdal (frmts/zlib/contrib/infback9 modules). This vulnerability is associated with program files inftree9.C‎.\n\nThis issue affects gdal: before 3.11.0."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-4738",
+              "help": {
+                "text": "Vulnerability CVE-2026-4738\nSeverity: MEDIUM\nPackage: zlib\nFixed Version: 1.4-r0\nLink: [CVE-2026-4738](https://avd.aquasec.com/nvd/cve-2026-4738)\nImproper Restriction of Operations within the Bounds of a Memory Buffer vulnerability in OSGeo gdal (frmts/zlib/contrib/infback9 modules). This vulnerability is associated with program files inftree9.C‎.\n\nThis issue affects gdal: before 3.11.0.",
+                "markdown": "**Vulnerability CVE-2026-4738**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|zlib|1.4-r0|[CVE-2026-4738](https://avd.aquasec.com/nvd/cve-2026-4738)|\n\nImproper Restriction of Operations within the Bounds of a Memory Buffer vulnerability in OSGeo gdal (frmts/zlib/contrib/infback9 modules). This vulnerability is associated with program files inftree9.C‎.\n\nThis issue affects gdal: before 3.11.0."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            }
+          ],
+          "version": "0.76.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2026-140044",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Package: busybox\nInstalled Version: 1.37.0-r31\nVulnerability CVE-2026-140044\nSeverity: UNKNOWN\nFixed Version: 1.37.0-r32\nLink: [CVE-2026-140044](https://avd.aquasec.com/nvd/cve-2026-140044)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/imagen/imagen.tar",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/imagen/imagen.tar: busybox@1.37.0-r31"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-140044",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Package: busybox-binsh\nInstalled Version: 1.37.0-r31\nVulnerability CVE-2026-140044\nSeverity: UNKNOWN\nFixed Version: 1.37.0-r32\nLink: [CVE-2026-140044](https://avd.aquasec.com/nvd/cve-2026-140044)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/imagen/imagen.tar",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/imagen/imagen.tar: busybox-binsh@1.37.0-r31"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-140044",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Package: ssl_client\nInstalled Version: 1.37.0-r31\nVulnerability CVE-2026-140044\nSeverity: UNKNOWN\nFixed Version: 1.37.0-r32\nLink: [CVE-2026-140044](https://avd.aquasec.com/nvd/cve-2026-140044)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/imagen/imagen.tar",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/imagen/imagen.tar: ssl_client@1.37.0-r31"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-4738",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: zlib\nInstalled Version: 1.3.2-r1\nVulnerability CVE-2026-4738\nSeverity: MEDIUM\nFixed Version: 1.4-r0\nLink: [CVE-2026-4738](https://avd.aquasec.com/nvd/cve-2026-4738)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/imagen/imagen.tar",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/imagen/imagen.tar: zlib@1.3.2-r1"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "properties": {
+        "imageID": "sha256:7816203b1a643b504ed6184a3487030e4162d10ed162a4941122ed7275958b73",
+        "imageName": "/imagen/imagen.tar",
+        "repoDigests": null,
+        "repoTags": [
+          "vulnreg-api:ci"
+        ]
+      }
+    }
+  ]
+}
