@@ -15,11 +15,14 @@ COPY test ./test
 USER 1000:1000
 RUN node --test test/*.test.js
 
-# 3) Imagen final: sin pruebas ni gestores de paquetes
+# 3) Imagen final: sin pruebas ni gestores de paquetes de Node.
+# OpenSSL (libcrypto3 y libssl3): CVE-2026-107494 y CVE-2026-124709 (altas), corregidas en
+# 3.5.10-r0; la base trae la 3.5.9-r0. Cuando haya una base corregida, quitar la actualizacion.
 FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS final
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
-    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn*
+    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn* \
+    && apk add --no-cache libcrypto3=3.5.10-r0 libssl3=3.5.10-r0
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json ./

@@ -5,13 +5,15 @@ FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb715
 
 ENV POSTGRES_DB=findings
 
-# Dos correcciones de vulnerabilidades criticas y altas:
+# Tres correcciones de vulnerabilidades criticas y altas:
 # - gosu: solo se usa si la base arranca como root y esta arranca como usuario 70. Se quita
 #   porque su biblioteca de Go era vulnerable.
 # - libxml2: la base todavia trae la 2.13.9-r2. Cuando haya una base corregida,
 #   actualizar el digest y quitar la actualizacion.
+# - OpenSSL (libcrypto3 y libssl3): CVE-2026-107494 y CVE-2026-124709 (altas), corregidas en
+#   3.5.10-r0. La base trae la 3.5.9-r0. Cuando haya una base corregida, quitar la actualizacion.
 RUN rm /usr/local/bin/gosu \
-    && apk add --no-cache libxml2=2.13.9-r5
+    && apk add --no-cache libxml2=2.13.9-r5 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0
 
 COPY --chmod=0555 initdb/01-schema.sh /docker-entrypoint-initdb.d/01-schema.sh
 COPY --chmod=0444 initdb/02-seed.sql /docker-entrypoint-initdb.d/02-seed.sql
