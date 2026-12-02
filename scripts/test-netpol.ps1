@@ -56,7 +56,7 @@ spec:
       type: RuntimeDefault
   containers:
     - name: prueba
-      image: ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:c4f20d9f80d7589c422e1c20b148409428b2dd3406193217940d9ab2f951e7d9
+      image: ghcr.io/phurb4/examen-docker-k8s-security/api@sha256:9d4aa5bde6bcb141221c8b75adeba4094b5a4ef8a946c1f9147d5271bb3102fb
       imagePullPolicy: IfNotPresent
       command: ["node", "-e", "setTimeout(()=>{},600000)"]
       securityContext:

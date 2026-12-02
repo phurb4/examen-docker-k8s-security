@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a234c9-a89a-7261-8f3c-f6d34e905529",
-  "CreatedAt": "2026-12-02T03:26:00.858158174Z",
-  "ArtifactID": "sha256:5ec1e080e90c09a6c3f02e39364bb145ebe2810e90b5073fec6bda32e2f2f165",
+  "ReportID": "01a2380b-0776-7376-b209-a8e8d81dc8a0",
+  "CreatedAt": "2026-12-02T18:36:16.630228913Z",
+  "ArtifactID": "sha256:c3152057644413db797595412e9dad5f780436a9f48430c35dd044e829fc57c6",
   "ArtifactName": "/imagen/imagen.tar",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 25869312,
+    "Size": 26716672,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:4e9c16d2600821e17e302e63de1db64daeb05efbc36416f16218f96479e38b82",
+    "ImageID": "sha256:3191c4ed8ec162179dcb66ce44d5797b5b1f74c9745c444833641f34d6097b65",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
       "sha256:7b509fab0a065fedb23ce05f7e13da17d618cd87a43369709320acc99fab18d5",
@@ -23,11 +23,11 @@
       "sha256:a0105343f02a013c3ba962fdf135e12060e0a6f64f1e723dc83cb5bb26671bd8",
       "sha256:2077182dcb7653e28c1eef497ca1dc0d0bd9929ed505ee51b7bd5bf0f3b43e84",
       "sha256:c08b37398206f1fc11859751b4eb455d4139944037d2520c39f23afa93075810",
-      "sha256:fbf3df468c68437ac0e27b214490d81e8dd920421eff68c6e3ac5f98dfed5db1",
-      "sha256:6a89e654ebe8f9a7ccbda67031ad326f2b68c6a05ea5f7c5cd9597f15c3d6d10",
-      "sha256:5c0ef72c87b751a57294f2eb4adafb5622aa54686187b66f456009df34a63025",
-      "sha256:5f08e1e20fec5c3800bf2f716d3bc536aaecbbb5b9c6510dbc04da3f61672469",
-      "sha256:25c29c1aaa255c47ad06fb2c92475b8fc3c8119c69360f70e3874a8f5fcae4d4"
+      "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea",
+      "sha256:7e20a7cd11a1b1cfe0d7040c3e842a9c616be4b9d3baecdc7620c2f1782a95b2",
+      "sha256:7d305625eb96af08911cf08cd042465d01bc5ba00c7001b75dc5e5185b3eb208",
+      "sha256:6be3f459bb3699c51e3095ac3a06288d6caefb4420764097badc9c3af41aeb36",
+      "sha256:31d894cc0280198b22444120226b1d0e5a03480872ce86dea658fdc2630adf84"
     ],
     "RepoTags": [
       "vulnreg-frontend:ci"
@@ -35,7 +35,7 @@
     "Reference": "vulnreg-frontend:ci",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-02T03:25:37.542123285Z",
+      "created": "2026-12-02T18:35:50.019839284Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28.583714131Z",
@@ -127,50 +127,50 @@
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T03:25:37.461903606Z",
-          "created_by": "RUN /bin/sh -c apk add --no-cache libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 # buildkit",
+          "created": "2026-12-02T18:35:49.935933866Z",
+          "created_by": "RUN /bin/sh -c apk add --no-cache libcrypto3=3.5.10-r0 libssl3=3.5.10-r0     busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T03:25:37.50141356Z",
+          "created": "2026-12-02T18:35:49.98506666Z",
           "created_by": "COPY --chmod=0444 nginx.conf /etc/nginx/nginx.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T03:25:37.520354003Z",
+          "created": "2026-12-02T18:35:49.996337947Z",
           "created_by": "COPY --chmod=0444 public/index.html /usr/share/nginx/html/index.html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T03:25:37.532224247Z",
+          "created": "2026-12-02T18:35:50.006930251Z",
           "created_by": "COPY --chmod=0444 public/app.js /usr/share/nginx/html/app.js # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T03:25:37.542123285Z",
+          "created": "2026-12-02T18:35:50.019839284Z",
           "created_by": "COPY --chmod=0444 public/styles.css /usr/share/nginx/html/styles.css # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T03:25:37.542123285Z",
+          "created": "2026-12-02T18:35:50.019839284Z",
           "created_by": "USER 101:101",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T03:25:37.542123285Z",
+          "created": "2026-12-02T18:35:50.019839284Z",
           "created_by": "EXPOSE map[8080/tcp:{}]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T03:25:37.542123285Z",
+          "created": "2026-12-02T18:35:50.019839284Z",
           "created_by": "HEALTHCHECK \u0026{[\"CMD\" \"wget\" \"-q\" \"-O\" \"/dev/null\" \"http://127.0.0.1:8080/\"] \"10s\" \"5s\" \"10s\" \"0s\" '\\x03'}",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T03:25:37.542123285Z",
+          "created": "2026-12-02T18:35:50.019839284Z",
           "created_by": "CMD [\"nginx\" \"-g\" \"daemon off;\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -187,11 +187,11 @@
           "sha256:a0105343f02a013c3ba962fdf135e12060e0a6f64f1e723dc83cb5bb26671bd8",
           "sha256:2077182dcb7653e28c1eef497ca1dc0d0bd9929ed505ee51b7bd5bf0f3b43e84",
           "sha256:c08b37398206f1fc11859751b4eb455d4139944037d2520c39f23afa93075810",
-          "sha256:fbf3df468c68437ac0e27b214490d81e8dd920421eff68c6e3ac5f98dfed5db1",
-          "sha256:6a89e654ebe8f9a7ccbda67031ad326f2b68c6a05ea5f7c5cd9597f15c3d6d10",
-          "sha256:5c0ef72c87b751a57294f2eb4adafb5622aa54686187b66f456009df34a63025",
-          "sha256:5f08e1e20fec5c3800bf2f716d3bc536aaecbbb5b9c6510dbc04da3f61672469",
-          "sha256:25c29c1aaa255c47ad06fb2c92475b8fc3c8119c69360f70e3874a8f5fcae4d4"
+          "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea",
+          "sha256:7e20a7cd11a1b1cfe0d7040c3e842a9c616be4b9d3baecdc7620c2f1782a95b2",
+          "sha256:7d305625eb96af08911cf08cd042465d01bc5ba00c7001b75dc5e5185b3eb208",
+          "sha256:6be3f459bb3699c51e3095ac3a06288d6caefb4420764097badc9c3af41aeb36",
+          "sha256:31d894cc0280198b22444120226b1d0e5a03480872ce86dea658fdc2630adf84"
         ]
       },
       "config": {
@@ -266,24 +266,24 @@
         "DiffID": "sha256:c08b37398206f1fc11859751b4eb455d4139944037d2520c39f23afa93075810"
       },
       {
-        "Size": 6148096,
-        "DiffID": "sha256:fbf3df468c68437ac0e27b214490d81e8dd920421eff68c6e3ac5f98dfed5db1"
+        "Size": 6995456,
+        "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
       },
       {
         "Size": 4096,
-        "DiffID": "sha256:6a89e654ebe8f9a7ccbda67031ad326f2b68c6a05ea5f7c5cd9597f15c3d6d10"
+        "DiffID": "sha256:7e20a7cd11a1b1cfe0d7040c3e842a9c616be4b9d3baecdc7620c2f1782a95b2"
       },
       {
         "Size": 5632,
-        "DiffID": "sha256:5c0ef72c87b751a57294f2eb4adafb5622aa54686187b66f456009df34a63025"
+        "DiffID": "sha256:7d305625eb96af08911cf08cd042465d01bc5ba00c7001b75dc5e5185b3eb208"
       },
       {
         "Size": 7680,
-        "DiffID": "sha256:5f08e1e20fec5c3800bf2f716d3bc536aaecbbb5b9c6510dbc04da3f61672469"
+        "DiffID": "sha256:6be3f459bb3699c51e3095ac3a06288d6caefb4420764097badc9c3af41aeb36"
       },
       {
         "Size": 4608,
-        "DiffID": "sha256:25c29c1aaa255c47ad06fb2c92475b8fc3c8119c69360f70e3874a8f5fcae4d4"
+        "DiffID": "sha256:31d894cc0280198b22444120226b1d0e5a03480872ce86dea658fdc2630adf84"
       }
     ]
   },
@@ -298,7 +298,7 @@
           "Name": "alpine-baselayout",
           "Identifier": {
             "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "1b9c543300f8073e"
+            "UID": "d4c73c17eb10a53"
           },
           "Version": "3.7.2-r1",
           "Arch": "x86_64",
@@ -310,7 +310,7 @@
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
             "alpine-baselayout-data@3.7.2-r1",
-            "busybox-binsh@1.37.0-r31"
+            "busybox-binsh@1.37.0-r32"
           ],
           "Layer": {
             "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
@@ -498,16 +498,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "busybox@1.37.0-r31",
+          "ID": "busybox@1.37.0-r32",
           "Name": "busybox",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "fc424f8052296b79"
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "397813c890f7507c"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
@@ -516,9 +516,9 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
           },
-          "Digest": "sha1:b5405ebc02f7dd8be95b6265c54b243d5456ab8f",
+          "Digest": "sha1:29af674e98e874364db70732c766e279cc2aecbc",
           "InstalledFiles": [
             "bin/busybox",
             "etc/securetty",
@@ -531,27 +531,27 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "busybox-binsh@1.37.0-r31",
+          "ID": "busybox-binsh@1.37.0-r32",
           "Name": "busybox-binsh",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "1ec8a3d5d2b63297"
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "25727dc600752d3"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
           "DependsOn": [
-            "busybox@1.37.0-r31"
+            "busybox@1.37.0-r32"
           ],
           "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
           },
-          "Digest": "sha1:5cbd14acc6f1804c5bac6c77dc2c492f010b0fc7",
+          "Digest": "sha1:be22c7f7f0a57cede8119c81136fb00a11ed17a3",
           "InstalledFiles": [
             "bin/sh"
           ],
@@ -664,7 +664,7 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "DiffID": "sha256:fbf3df468c68437ac0e27b214490d81e8dd920421eff68c6e3ac5f98dfed5db1"
+            "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
           },
           "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
           "InstalledFiles": [
@@ -729,7 +729,7 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "DiffID": "sha256:fbf3df468c68437ac0e27b214490d81e8dd920421eff68c6e3ac5f98dfed5db1"
+            "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
           },
           "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
           "InstalledFiles": [
@@ -801,7 +801,7 @@
           "Name": "nginx",
           "Identifier": {
             "PURL": "pkg:apk/alpine/nginx@1.31.10-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "786ad710cc1d785d"
+            "UID": "6f5b71da1194adaf"
           },
           "Version": "1.31.10-r1",
           "Arch": "x86_64",
@@ -814,7 +814,7 @@
           ],
           "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
           "DependsOn": [
-            "busybox-binsh@1.37.0-r31",
+            "busybox-binsh@1.37.0-r32",
             "libcrypto3@3.5.10-r0",
             "libssl3@3.5.10-r0",
             "musl@1.2.6-r3",
@@ -905,16 +905,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "ssl_client@1.37.0-r31",
+          "ID": "ssl_client@1.37.0-r32",
           "Name": "ssl_client",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "6009f9e9bcb18a36"
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "3944221998063999"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
@@ -925,9 +925,9 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "DiffID": "sha256:8c62ece12aeaab429898dcf991e6292f84b2e1b885d13f70e793ca2fa4e212ea"
           },
-          "Digest": "sha1:c220f4a5125a313af733e98def94132bb1e9d40d",
+          "Digest": "sha1:16e763e3dbf295a5a7046c1e1610f4657744b016",
           "InstalledFiles": [
             "usr/bin/ssl_client"
           ],
@@ -1590,111 +1590,6 @@
       ],
       "Vulnerabilities": [
         {
-          "VulnerabilityID": "CVE-2026-140044",
-          "PkgID": "busybox@1.37.0-r31",
-          "PkgName": "busybox",
-          "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "fc424f8052296b79"
-          },
-          "InstalledVersion": "1.37.0-r31",
-          "FixedVersion": "1.37.0-r32",
-          "Status": "fixed",
-          "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044",
-          "DataSource": {
-            "ID": "alpine",
-            "Name": "Alpine Secdb",
-            "URL": "https://secdb.alpinelinux.org/"
-          },
-          "Fingerprint": "sha256:951313182822701582ce289e4953727c29630fa1cbf318ba4f7feb4d3401f9c5",
-          "Description": "Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-552"
-          ],
-          "References": [
-            "https://fluidattacks.com/advisories/pulp",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/blob/06463674236653aa3ba0795479b04675c29e668c/main/busybox/httpd.initd",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/commit/670c4c332e98ff2e88db95867c088c82161d1cf5",
-            "https://pkgs.alpinelinux.org/package/edge/main/x86_64/busybox-extras-openrc"
-          ],
-          "PublishedDate": "2026-12-01T18:17:26.577Z",
-          "LastModifiedDate": "2026-12-01T22:17:59.123Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-140044",
-          "PkgID": "busybox-binsh@1.37.0-r31",
-          "PkgName": "busybox-binsh",
-          "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "1ec8a3d5d2b63297"
-          },
-          "InstalledVersion": "1.37.0-r31",
-          "FixedVersion": "1.37.0-r32",
-          "Status": "fixed",
-          "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044",
-          "DataSource": {
-            "ID": "alpine",
-            "Name": "Alpine Secdb",
-            "URL": "https://secdb.alpinelinux.org/"
-          },
-          "Fingerprint": "sha256:2875c7996f868f740b934bfc1f6e669a922f3e34e873315e3498498029424c27",
-          "Description": "Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-552"
-          ],
-          "References": [
-            "https://fluidattacks.com/advisories/pulp",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/blob/06463674236653aa3ba0795479b04675c29e668c/main/busybox/httpd.initd",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/commit/670c4c332e98ff2e88db95867c088c82161d1cf5",
-            "https://pkgs.alpinelinux.org/package/edge/main/x86_64/busybox-extras-openrc"
-          ],
-          "PublishedDate": "2026-12-01T18:17:26.577Z",
-          "LastModifiedDate": "2026-12-01T22:17:59.123Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-140044",
-          "PkgID": "ssl_client@1.37.0-r31",
-          "PkgName": "ssl_client",
-          "PkgIdentifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "6009f9e9bcb18a36"
-          },
-          "InstalledVersion": "1.37.0-r31",
-          "FixedVersion": "1.37.0-r32",
-          "Status": "fixed",
-          "Layer": {
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-140044",
-          "DataSource": {
-            "ID": "alpine",
-            "Name": "Alpine Secdb",
-            "URL": "https://secdb.alpinelinux.org/"
-          },
-          "Fingerprint": "sha256:4c6e4d66fbb237fb5748525450d7485e7830e1294294b99adfe4291c3452c8d1",
-          "Description": "Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.",
-          "Severity": "UNKNOWN",
-          "CweIDs": [
-            "CWE-552"
-          ],
-          "References": [
-            "https://fluidattacks.com/advisories/pulp",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/blob/06463674236653aa3ba0795479b04675c29e668c/main/busybox/httpd.initd",
-            "https://gitlab.alpinelinux.org/alpine/aports/-/commit/670c4c332e98ff2e88db95867c088c82161d1cf5",
-            "https://pkgs.alpinelinux.org/package/edge/main/x86_64/busybox-extras-openrc"
-          ],
-          "PublishedDate": "2026-12-01T18:17:26.577Z",
-          "LastModifiedDate": "2026-12-01T22:17:59.123Z"
-        },
-        {
           "VulnerabilityID": "CVE-2026-4738",
           "PkgID": "zlib@1.3.2-r1",
           "PkgName": "zlib",
@@ -1714,7 +1609,7 @@
             "Name": "Alpine Secdb",
             "URL": "https://secdb.alpinelinux.org/"
           },
-          "Fingerprint": "sha256:d3f4c051b7b6cf43a8329980634aafd67ab9de7ac2a0a17c900baf015900e2c3",
+          "Fingerprint": "sha256:28f6f03481f52149bb5a5f59852b5166a527bba5c2f5259f523eb55c7a304638",
           "Title": "Improper Restriction of Operations within the Bounds of a Memory Buffe ...",
           "Description": "Improper Restriction of Operations within the Bounds of a Memory Buffer vulnerability in OSGeo gdal (frmts/zlib/contrib/infback9 modules). This vulnerability is associated with program files inftree9.C‎.\n\nThis issue affects gdal: before 3.11.0.",
           "Severity": "MEDIUM",

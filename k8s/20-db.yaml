@@ -39,7 +39,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: db
-          image: ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:d1df4eb414de16597aa299717a86575de616a1cd2cf12addcae04346c04fe9c5
+          image: ghcr.io/phurb4/examen-docker-k8s-security/db@sha256:db9674b281a47bfc23a251044a13a5601d2ca64be195ee62712e0206c7aa1b1c
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
