@@ -8,3 +8,10 @@
 *.js text eol=lf
 *.mjs text eol=lf
 Dockerfile text eol=lf
+
+# Archivos que Git no debe reescribir al clonar en Windows: cambiarian sus bytes
+# y podrian danar los PDF o los reportes.
+*.pdf binary
+*.json -text
+*.sarif -text
+cosign.pub -text
